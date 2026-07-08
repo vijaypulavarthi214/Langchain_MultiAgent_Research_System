@@ -4,6 +4,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from src.tools.tools import web_search, scrape_url
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
@@ -11,8 +12,8 @@ load_dotenv()
 llm = ChatOpenAI(
     model="nvidia/nemotron-3-ultra-550b-a55b:free",
     temperature=0,
-    api_key="OPENAI_API_KEY",
-    base_url="https://your-router-base-url/v1"
+    api_key=os.getenv("OPENAI_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
 )
 
 
