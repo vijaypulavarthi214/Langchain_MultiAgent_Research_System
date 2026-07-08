@@ -1,6 +1,4 @@
-def main():
-    print("Hello from langchain-multiagent-research-system!")
+from src.tools.tools import web_search
 
-
-if __name__ == "__main__":
-    main()
+result=web_search("tell me latest news on AI?")
+print(result)
